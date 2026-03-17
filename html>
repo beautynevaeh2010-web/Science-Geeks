@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Learning Hub</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6fb;color:#222}
+header{background:#2b6cb0;color:white;padding:20px;text-align:center}
+nav{display:flex;gap:15px;justify-content:center;background:#1e4e8c;padding:10px}
+nav a{color:white;text-decoration:none;font-weight:bold}
+section{padding:30px;display:none}
+section.active{display:block}
+.card{background:white;border-radius:10px;padding:20px;margin:15px 0;box-shadow:0 3px 8px rgba(0,0,0,0.1)}
+button{background:#2b6cb0;color:white;border:none;padding:10px 15px;border-radius:6px;cursor:pointer}
+.progress{background:#ddd;border-radius:20px;overflow:hidden;height:20px}
+.progress-bar{background:#2b6cb0;height:100%;width:20%}
+.quiz-question{margin-bottom:10px}
+footer{text-align:center;padding:15px;background:#1e4e8c;color:white;margin-top:20px}
+</style>
+<script>
+function showPage(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+function checkQuiz(){
+ let answer=document.querySelector('input[name="q1"]:checked');
+ let result=document.getElementById('quiz-result');
+ if(!answer){result.innerText='Choose an answer!';return}
+ if(answer.value==='correct'){
+ result.innerText='Correct! Photosynthesis happens in chloroplasts.';
+ }else{
+ result.innerText='Not quite. Try again!';
+ }
+}
+</script>
+</head>
+
+<body>
+<header>
+<h1>Science Learning Hub</h1>
+<p>Learn science with lessons, tutoring, quizzes, and group study</p>
+</header>
+
+<nav>
+<a href="#" onclick="showPage('dashboard')">Dashboard</a>
+<a href="#" onclick="showPage('lessons')">Lessons</a>
+<a href="#" onclick="showPage('videos')">Videos</a>
+<a href="#" onclick="showPage('quizzes')">Quizzes</a>
+<a href="#" onclick="showPage('schedule')">Tutoring Schedule</a>
+<a href="#" onclick="showPage('group')">Group Study</a>
+<a href="#" onclick="showPage('downloads')">Downloads</a>
+</nav>
+
+<section id="dashboard" class="active">
+<h2>Learning Dashboard</h2>
+<div class="card">
+<p>Your progress</p>
+<div class="progress"><div class="progress-bar"></div></div>
+<p>20% complete</p>
+</div>
+</section>
+
+<section id="lessons">
+<h2>Science Lessons</h2>
+<div class="card">
+<h3>Biology: Cells</h3>
+<p>Cells are the building blocks of life.</p>
+</div>
+<div class="card">
+<h3>Chemistry: Atoms</h3>
+<p>Atoms are the smallest units of matter.</p>
+</div>
+<div class="card">
+<h3>Physics: Motion</h3>
+<p>Motion describes how objects move through space.</p>
+</div>
+</section>
+
+<section id="videos">
+<h2>Science Videos</h2>
+<div class="card">
+<iframe width="400" height="225" src="https://www.youtube.com/embed/HdPzOWlLrbE" allowfullscreen></iframe>
+<p>Introduction to Cells</p>
+</div>
+</section>
+
+<section id="quizzes">
+<h2>Science Quiz</h2>
+<div class="card">
+<div class="quiz-question">
+<p>Where does photosynthesis happen?</p>
+<label><input type="radio" name="q1" value="wrong"> Nucleus</label><br>
+<label><input type="radio" name="q1" value="correct"> Chloroplast</label><br>
+<label><input type="radio" name="q1" value="wrong"> Mitochondria</label>
+</div>
+<button onclick="checkQuiz()">Submit</button>
+<p id="quiz-result"></p>
+</div>
+</section>
+
+<section id="schedule">
+<h2>Live Tutoring Schedule</h2>
+<div class="card">
+<p>Monday 4PM - Biology Tutoring</p>
+<p>Wednesday 5PM - Chemistry Tutoring</p>
+<p>Friday 4PM - Physics Tutoring</p>
+</div>
+</section>
+
+<section id="group">
+<h2>Group Study Rooms</h2>
+<div class="card">
+<p>Join a group to study science together.</p>
+<button>Join Biology Study Room</button>
+<button>Join Chemistry Study Room</button>
+<button>Join Physics Study Room</button>
+</div>
+</section>
+
+<section id="downloads">
+<h2>Download Study Materials</h2>
+<div class="card">
+<a href="#">Download Biology Notes</a><br>
+<a href="#">Download Chemistry Practice</a><br>
+<a href="#">Download Physics Study Guide</a>
+</div>
+</section>
+
+<footer>
+<p>Science Learning Hub</p>
+</footer>
+</body>
+</html>
